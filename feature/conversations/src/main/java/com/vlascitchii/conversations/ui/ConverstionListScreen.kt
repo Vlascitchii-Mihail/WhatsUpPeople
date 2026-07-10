@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.vlascitchii.conversations
+package com.vlascitchii.conversations.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
@@ -31,19 +31,21 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.vlascitchii.conversations.model.Conversation
+import com.vlascitchii.conversations.mvi.ConversationsAction
+import com.vlascitchii.conversations.mvi.ConversationsMviHandler
+import com.vlascitchii.conversations.mvi.ConversationsScreenEvent
 import com.vlascitchii.framework.R
+import com.vlascitchii.framework.mvi.MviHandler
 import com.vlascitchii.framework.theme.WhatsUpPeopleTheme
 
 @Composable
 fun ConversationListScreen(
-    onNewConversationClick:() -> Unit,
-    onConversationClick:() -> Unit
+    conversationsMviHandler: MviHandler<ConversationsAction, ConversationsScreenEvent>
 ) {
 
     val tabs = generateTabs()
@@ -88,7 +90,9 @@ fun ConversationListScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { onNewConversationClick.invoke() }
+                onClick = { conversationsMviHandler.submitSingleNavigationEvent(
+                    ConversationsScreenEvent.NavigationOnNewConversationEvent
+                ) }
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
@@ -185,6 +189,18 @@ fun generateFakeConversations(): List<Conversation> {
     )
 }
 
+private val conversationsMviHandler: MviHandler<ConversationsAction, ConversationsScreenEvent> =
+    object : MviHandler<ConversationsAction, ConversationsScreenEvent> {
+        override fun submitAction(action: ConversationsAction) {
+            println("Preview")
+        }
+
+        override fun submitSingleNavigationEvent(event: ConversationsScreenEvent) {
+            println("Preview")
+        }
+
+    }
+
 @Composable
 fun StubPager(tab: ConversationsListTab, modifier: Modifier = Modifier) {
     Column(
@@ -204,7 +220,7 @@ fun StubPager(tab: ConversationsListTab, modifier: Modifier = Modifier) {
 fun ConversationListScreenPreview() {
     WhatsUpPeopleTheme {
         Surface {
-            ConversationListScreen({}, {})
+            ConversationListScreen(conversationsMviHandler)
         }
     }
 }

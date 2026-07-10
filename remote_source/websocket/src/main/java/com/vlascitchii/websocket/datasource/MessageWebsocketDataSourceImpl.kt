@@ -1,8 +1,7 @@
 package com.vlascitchii.websocket.datasource
 
-
-import com.vlascitchii.domain.model.Message
-import com.vlascitchii.domain.remote.RemoteDataUseCase
+import com.vlascitchii.domain.model.DomainMessage
+import com.vlascitchii.repository.datasource.remote.MessageWebsocketDataSource
 import com.vlascitchii.websocket.model.WebsocketMessageModel
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.websocket.DefaultClientWebSocketSession
@@ -19,13 +18,14 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 
-class MessagesSocketDataSource (
-    private val httpClient: HttpClient
-) : RemoteDataUseCase {
+class MessageWebsocketDataSourceImpl (
+    private val httpClient: HttpClient,
+    private val websocketUrl: String
+) : MessageWebsocketDataSource {
     private lateinit var websocketSession: DefaultClientWebSocketSession
 
-    suspend fun connect(url: String): Flow<Message> {
-        return httpClient.webSocketSession { url(url) }
+    override suspend fun connect(): Flow<DomainMessage> {
+        return httpClient.webSocketSession { url(websocketUrl) }
             .apply { websocketSession = this }
             .incoming
             .receiveAsFlow()
@@ -48,14 +48,14 @@ class MessagesSocketDataSource (
         }
     }
 
-    suspend fun sendMessage(message: Message) {
-        val webSocketMessage = WebsocketMessageModel.fromDomain(message)
+    override suspend fun sendMessage(domainMessage: DomainMessage) {
+        val webSocketMessage = WebsocketMessageModel.fromDomain(domainMessage)
         websocketSession.converter?.serialize(webSocketMessage)?.let {
             websocketSession.send(it)
         }
     }
 
-    suspend fun disconnect() {
+    override suspend fun disconnect() {
         websocketSession.close(
             CloseReason(
                 CloseReason.Codes.NORMAL,

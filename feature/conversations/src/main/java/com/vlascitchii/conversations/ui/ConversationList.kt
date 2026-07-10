@@ -1,4 +1,4 @@
-package com.vlascitchii.conversations
+package com.vlascitchii.conversations.ui
 
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items

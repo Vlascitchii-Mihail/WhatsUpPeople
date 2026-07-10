@@ -1,6 +1,6 @@
 package com.vlascitchii.websocket.model
 
-import com.vlascitchii.domain.model.Message
+import com.vlascitchii.domain.model.DomainMessage
 import com.vlascitchii.websocket.model.WebsocketMessageModel.Companion.TYPE_IMAGE
 import com.vlascitchii.websocket.model.WebsocketMessageModel.Companion.TYPE_TEXT
 import kotlinx.serialization.Serializable
@@ -20,22 +20,22 @@ data class WebsocketMessageModel(
         const val TYPE_TEXT = "TEXT"
         const val TYPE_IMAGE = "IMAGE"
 
-        fun fromDomain(message: Message) : WebsocketMessageModel {
+        fun fromDomain(domainMessage: DomainMessage): WebsocketMessageModel {
             return WebsocketMessageModel(
-                id = message.id,
-                message = message.content,
-                senderAvatar = message.senderAvatar,
-                senderName = message.senderName,
-                timestamp = message.timestamp,
-                isMine = message.isMine,
-                messageType = message.fromContentType(),
-                messageDescription = message.contentDescription
+                id = domainMessage.id,
+                message = domainMessage.content,
+                senderAvatar = domainMessage.senderAvatar,
+                senderName = domainMessage.senderName,
+                timestamp = domainMessage.timestamp,
+                isMine = domainMessage.isMine,
+                messageType = domainMessage.fromContentType(),
+                messageDescription = domainMessage.contentDescription
             )
         }
     }
 
-    fun toDomain(): Message {
-        return Message(
+    fun toDomain(): DomainMessage {
+        return DomainMessage(
             id = id,
             content = message,
             senderAvatar = senderAvatar,
@@ -47,18 +47,18 @@ data class WebsocketMessageModel(
         )
     }
 
-    fun toContentType(): Message.ContentType {
-        return when(messageType) {
-            TYPE_IMAGE -> Message.ContentType.IMAGE
-            else -> Message.ContentType.TEXT
+    fun toContentType(): DomainMessage.ContentType {
+        return when (messageType) {
+            TYPE_IMAGE -> DomainMessage.ContentType.IMAGE
+            else -> DomainMessage.ContentType.TEXT
         }
     }
 
 }
 
-fun Message.fromContentType(): String {
+fun DomainMessage.fromContentType(): String {
     return when (contentType) {
-        Message.ContentType.IMAGE -> TYPE_IMAGE
+        DomainMessage.ContentType.IMAGE -> TYPE_IMAGE
         else -> TYPE_TEXT
     }
 }
