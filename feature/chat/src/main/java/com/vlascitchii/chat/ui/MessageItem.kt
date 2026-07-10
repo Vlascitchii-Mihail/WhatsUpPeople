@@ -21,42 +21,42 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.vlascitchii.chat.model.Message
+import com.vlascitchii.chat.model.ChatMessage
 import com.vlascitchii.chat.model.MessageContent
 import com.vlascitchii.framework.common_ui.Avatar
 import com.vlascitchii.framework.theme.WhatsUpPeopleTheme
 
 @Composable
-fun MessageItem(message: Message) {
+fun MessageItem(chatMessage: ChatMessage) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = if (message.isMine) Arrangement.End
+        horizontalArrangement = if (chatMessage.isMine) Arrangement.End
         else Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (!message.isMine) {
+        if (!chatMessage.isMine) {
             Avatar(
                 modifier = Modifier.padding(end = 8.dp),
-                imageUrl = message.senderAvatar,
+                imageUrl = chatMessage.senderAvatar,
                 size = 40.dp,
-                contentDescription = "${message.senderName}'s avatar"
+                contentDescription = "${chatMessage.senderName}'s avatar"
             )
         }
 
         Column {
-            if (!message.isMine) Text(text = message.senderName, fontWeight = FontWeight.Bold)
+            if (!chatMessage.isMine) Text(text = chatMessage.senderName, fontWeight = FontWeight.Bold)
 
-            when (val content = message.messageContent) {
+            when (val content = chatMessage.messageContent) {
                 is MessageContent.TextMessage -> {
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (message.isMine) MaterialTheme.colorScheme.onSurface
+                        color = if (chatMessage.isMine) MaterialTheme.colorScheme.onSurface
                         else MaterialTheme.colorScheme.onSurface
                     ) {
                         Text(
                             text = content.message,
                             modifier = Modifier.padding(8.dp).fillMaxWidth(0.8f),
-                            color = if (message.isMine) MaterialTheme.colorScheme.onPrimary
+                            color = if (chatMessage.isMine) MaterialTheme.colorScheme.onPrimary
                             else MaterialTheme.colorScheme.onPrimary
                         )
                     }
@@ -75,7 +75,7 @@ fun MessageItem(message: Message) {
             }
 
             Text(
-                text = message.timestamp,
+                text = chatMessage.timestamp,
                 fontSize = 12.sp
             )
         }
@@ -88,7 +88,7 @@ fun PreviewMessageItemDark() {
     WhatsUpPeopleTheme {
         Surface {
             MessageItem(
-                Message(
+                ChatMessage(
                     id = "1",
                     senderName = "Alice",
                     senderAvatar =
@@ -107,7 +107,7 @@ fun PreviewMessageItemDark() {
 @PreviewLightDark
 @Composable
 fun PreviewMessageItemLight() {
-    val previewMessage = Message(
+    val previewChatMessage = ChatMessage(
         id = "2",
         senderName = "Lucy",
         senderAvatar =
@@ -121,7 +121,7 @@ fun PreviewMessageItemLight() {
     WhatsUpPeopleTheme {
         Surface {
             MessageItem(
-                previewMessage
+                previewChatMessage
             )
         }
     }

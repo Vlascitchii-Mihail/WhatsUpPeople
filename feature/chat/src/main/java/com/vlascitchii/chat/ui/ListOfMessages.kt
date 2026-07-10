@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.vlascitchii.chat.model.Message
+import com.vlascitchii.chat.model.ChatMessage
 import com.vlascitchii.chat.model.MessageContent
 import com.vlascitchii.framework.theme.WhatsUpPeopleTheme
 
@@ -22,7 +22,7 @@ import com.vlascitchii.framework.theme.WhatsUpPeopleTheme
 fun ListOfMessages(
     modifier: Modifier = Modifier,
     paddingValue: PaddingValues = PaddingValues(0.dp),
-    messages: List<Message> = getFakeMessages()
+    chatMessages: List<ChatMessage> = getFakeMessages()
 ) {
     Box(
         modifier = modifier.fillMaxSize()
@@ -33,8 +33,8 @@ fun ListOfMessages(
                 modifier = modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(messages) { message: Message ->
-                    MessageItem(message)
+                items(chatMessages) { chatMessage: ChatMessage ->
+                    MessageItem(chatMessage)
                 }
             }
         }
@@ -51,9 +51,9 @@ fun PreviewListOfMessages() {
     }
 }
 
-private fun getFakeMessages() : List<Message> {
+private fun getFakeMessages() : List<ChatMessage> {
     return listOf(
-        Message(
+        ChatMessage(
             id = "1",
             senderName = "Alice",
             senderAvatar =
@@ -64,7 +64,7 @@ private fun getFakeMessages() : List<Message> {
                 message = "Hi, how are you?"
             )
         ),
-        Message(
+        ChatMessage(
             id = "2",
             senderName = "Lucy",
             senderAvatar =

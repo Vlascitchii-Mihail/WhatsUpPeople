@@ -16,7 +16,7 @@ sealed class ScreenType(val name: String) : NavKey {
     @Serializable
     data object ConversationList: ScreenType(CONVERSATIONS_LIST)
     @Serializable
-    data object CreateConversation: ScreenType(NEW_CONVERSATION)
+    data object CreateChat: ScreenType(NEW_CONVERSATION)
     @Serializable
     data class Chat(val chatId: String): ScreenType(CHAT)
 }

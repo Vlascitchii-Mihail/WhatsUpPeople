@@ -46,6 +46,9 @@ dependencies {
     implementation(project(":feature:chat"))
     implementation(project(":feature:create_chat"))
     implementation(project(":feature:conversations"))
+    implementation(project(":repository"))
+    implementation(project(":remote_source:websocket"))
+    implementation(project(":domain"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

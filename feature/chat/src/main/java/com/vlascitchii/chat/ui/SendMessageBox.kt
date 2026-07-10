@@ -21,10 +21,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.vlascitchii.chat.mvi.ChatAction
+import com.vlascitchii.chat.mvi.ChatScreenEvent
+import com.vlascitchii.framework.mvi.MviHandler
 import com.vlascitchii.framework.theme.WhatsUpPeopleTheme
 
 @Composable
-fun SendMessageBox() {
+fun SendMessageBox(chatMviHandler: MviHandler<ChatAction, ChatScreenEvent>) {
     Box(
         modifier = Modifier
             .defaultMinSize()
@@ -47,7 +50,7 @@ fun SendMessageBox() {
                 .align(Alignment.CenterEnd)
                 .height(56.dp),
             onClick = {
-                // send text
+                chatMviHandler.submitAction(ChatAction.SendMessageAction(text))
                 text = ""
             }
         ) {
@@ -65,7 +68,7 @@ fun SendMessageBox() {
 fun PreviewSendMessageBox() {
     WhatsUpPeopleTheme() {
         Surface {
-            SendMessageBox()
+            SendMessageBox(chatMviHandler)
         }
     }
 }
